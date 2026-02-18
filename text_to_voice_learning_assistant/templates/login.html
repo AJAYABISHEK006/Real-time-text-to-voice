@@ -1,0 +1,56 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login • TextVoice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth">
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="blob blob--a"></div>
+    <div class="blob blob--b"></div>
+    <div class="blob blob--c"></div>
+  </div>
+  <header class="nav nav--transparent">
+    <div class="container nav__inner">
+      <a class="brand" href="{{ url_for('landing') }}">
+        <span class="brand__mark">TV</span>
+        <span class="brand__name">TextVoice</span>
+      </a>
+      <nav class="nav__links">
+        <a class="btn btn--ghost" href="{{ url_for('landing') }}">Back</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth__main">
+    <div class="auth__card">
+      <h1>Welcome back</h1>
+      <p class="muted">Login to access your dashboard.</p>
+
+      {% if error %}
+        <div class="alert alert--error">{{ error }}</div>
+      {% endif %}
+
+      <form method="post" class="form" novalidate>
+        <label class="field">
+          <span>Email</span>
+          <input type="email" name="email" placeholder="you@example.com" required />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input type="password" name="password" placeholder="••••••••" required minlength="4" />
+        </label>
+        <button class="btn btn--primary btn--block" type="submit">Login</button>
+        <p class="tiny muted">Demo mode: any email + password works.</p>
+      </form>
+    </div>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/ui.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Text to Voice & Learning Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="blob blob--a"></div>
+    <div class="blob blob--b"></div>
+    <div class="blob blob--c"></div>
+  </div>
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="brand" href="{{ url_for('landing') }}">
+        <span class="brand__mark">TV</span>
+        <span class="brand__name">TextVoice</span>
+      </a>
+      <nav class="nav__links" data-nav-links>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a class="btn btn--ghost" href="{{ url_for('login') }}">Login</a>
+        <a class="btn btn--primary" href="{{ url_for('login') }}">Get Started</a>
+      </nav>
+      <button class="nav__toggle" aria-label="Open menu" data-nav-toggle>☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="chip">AI-inspired learning & productivity</p>
+          <h1>Listen, understand, summarize, and write faster.</h1>
+          <p class="subtext">
+            A modern smart assistant that combines text-to-speech, speak-to-write, vocabulary help, and summarization in one clean dashboard.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="{{ url_for('login') }}">Launch Dashboard</a>
+            <a class="btn btn--secondary" href="#features">Explore Features</a>
+          </div>
+          <div class="hero__meta">
+            <div class="meta">
+              <div class="meta__value">TTS + STT</div>
+              <div class="meta__label">Voice tools</div>
+            </div>
+            <div class="meta">
+              <div class="meta__value">Dictionary</div>
+              <div class="meta__label">Synonyms + meaning</div>
+            </div>
+            <div class="meta">
+              <div class="meta__value">Summaries</div>
+              <div class="meta__label">Short → Detailed</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__panel" aria-hidden="true">
+          <div class="glass">
+            <div class="glass__top">
+              <div class="dot dot--r"></div><div class="dot dot--y"></div><div class="dot dot--g"></div>
+              <div class="glass__title">Workspace Preview</div>
+            </div>
+            <div class="glass__body">
+              <div class="skeleton line"></div>
+              <div class="skeleton line"></div>
+              <div class="skeleton line short"></div>
+              <div class="skeleton card"></div>
+              <div class="skeleton card"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section__head">
+          <h2>Everything you need to learn smarter</h2>
+          <p>Built for students, writers, professionals, and auditory learners.</p>
+        </div>
+        <div class="grid3">
+          <div class="card">
+            <h3>Text-to-Speech</h3>
+            <p>Natural voice selection, speed control, and full playback controls.</p>
+          </div>
+          <div class="card">
+            <h3>Speak-to-Write</h3>
+            <p>Dictate into your editor using the Web Speech API with robust state handling.</p>
+          </div>
+          <div class="card">
+            <h3>Vocabulary Upgrade</h3>
+            <p>Select a word and instantly see definition + synonyms. Replace with a click.</p>
+          </div>
+          <div class="card">
+            <h3>Summarization</h3>
+            <p>Short/Medium/Detailed summaries via the Flask backend API.</p>
+          </div>
+          <div class="card">
+            <h3>Study Friendly</h3>
+            <p>Listen while you review, copy summaries, and reduce cognitive overload.</p>
+          </div>
+          <div class="card">
+            <h3>Portfolio Ready</h3>
+            <p>Clean structure, modular JS, and scalable Flask patterns.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="section section--alt">
+      <div class="container how">
+        <div>
+          <h2>How it works</h2>
+          <ol class="steps">
+            <li>Paste or dictate your text into the editor</li>
+            <li>Play it out loud to learn pronunciation and meaning</li>
+            <li>Select a word to improve vocabulary instantly</li>
+            <li>Summarize and reuse the output for notes or writing</li>
+          </ol>
+          <a class="btn btn--primary" href="{{ url_for('login') }}">Try it now</a>
+        </div>
+        <div class="callout">
+          <h3>Tip</h3>
+          <p>Use “Speak to Write” for quick note-taking, then summarize to create study-ready notes.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <div class="brand brand--small"><span class="brand__mark">TV</span><span class="brand__name">TextVoice</span></div>
+        <p class="muted">Text to Voice & Learning Assistant</p>
+      </div>
+      <div class="muted">© 2026 • Flask + Web Speech</div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/ui.js') }}"></script>
+</body>
+</html>

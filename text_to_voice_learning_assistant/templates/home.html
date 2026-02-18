@@ -1,0 +1,194 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard • TextVoice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="app">
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="blob blob--a"></div>
+    <div class="blob blob--b"></div>
+    <div class="blob blob--c"></div>
+  </div>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <div class="brand">
+          <span class="brand__mark">TV</span>
+          <span class="brand__name">TextVoice</span>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav" aria-label="Sidebar">
+        <button class="navitem is-active" data-panel="workspace">Workspace</button>
+        <button class="navitem" data-panel="vocab">Vocabulary</button>
+        <button class="navitem" data-panel="summarize">Summarize</button>
+        <button class="navitem" data-panel="voice">Voice</button>
+        <button class="navitem" data-panel="history">History</button>
+      </nav>
+
+      <div class="sidebar__footer">
+        <div class="userchip">
+          <div class="avatar">{{ (user.email[0] if user and user.email else 'U')|upper }}</div>
+          <div>
+            <div class="userchip__name">{{ user.email if user else 'User' }}</div>
+            <a class="muted tiny" href="{{ url_for('logout') }}">Logout</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 class="topbar__title">Learning Assistant</h1>
+          <p class="topbar__subtitle">Listen, dictate, refine vocabulary, and summarize.</p>
+        </div>
+        <div class="topbar__actions">
+          <button class="btn btn--secondary" data-action="download">Download .txt</button>
+          <button class="btn btn--secondary" data-action="copy">Copy Text</button>
+          <button class="btn btn--primary" data-action="speak">Speak</button>
+        </div>
+      </header>
+
+      <section class="stats">
+        <div class="stat"><div class="stat__k">Quick</div><div class="stat__v stat__actions">
+          <button class="btn btn--secondary btn--sm" id="btnQuickSave" type="button">Save</button>
+          <button class="btn btn--secondary btn--sm" id="btnQuickHistory" type="button">History</button>
+        </div></div>
+        <div class="stat"><div class="stat__k">Words</div><div class="stat__v" id="statWords">0</div></div>
+        <div class="stat"><div class="stat__k">Characters</div><div class="stat__v" id="statChars">0</div></div>
+        <div class="stat"><div class="stat__k">Reading time</div><div class="stat__v" id="statTime">0 min</div></div>
+        <div class="stat stat--right"><div class="stat__k">Autosave</div><div class="stat__v" id="statSave">Off</div></div>
+      </section>
+
+      <section class="workspace" id="panel-workspace">
+        <div class="grid2">
+          <div class="card card--pad">
+            <div class="card__head">
+              <h2>Editor</h2>
+              <div class="row">
+                <button class="btn btn--ghost" id="btnSpeakToWrite" type="button">
+                  <span class="pill" id="sttPill" hidden>Listening…</span>
+                  Speak to Write
+                </button>
+                <button class="btn btn--ghost" data-action="clear" type="button">Clear</button>
+              </div>
+            </div>
+            <textarea id="editor" class="editor" placeholder="Paste text here… or click ‘Speak to Write’." spellcheck="true"></textarea>
+            <p class="tiny muted">Tip: select a word in the editor then open the Vocabulary panel.</p>
+          </div>
+
+          <div class="card card--pad">
+            <div class="card__head">
+              <h2>Text-to-Speech</h2>
+              <div class="row">
+                <button class="btn btn--secondary" id="btnPause" type="button">Pause</button>
+                <button class="btn btn--secondary" id="btnResume" type="button">Resume</button>
+                <button class="btn btn--secondary" id="btnStop" type="button">Stop</button>
+              </div>
+            </div>
+            <div class="formgrid">
+              <label class="field">
+                <span>Voice</span>
+                <select id="voiceSelect"></select>
+              </label>
+              <label class="field">
+                <span>Speed</span>
+                <input id="rate" type="range" min="0.6" max="1.4" step="0.05" value="1" />
+                <div class="tiny muted">Rate: <span id="rateValue">1.00</span></div>
+              </label>
+            </div>
+            <button class="btn btn--primary btn--block" id="btnPlay" type="button">Play</button>
+            <div class="tiny muted" id="ttsState">Ready</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-vocab" hidden>
+        <div class="card card--pad">
+          <div class="card__head">
+            <h2>Vocabulary Improvement</h2>
+            <div class="row">
+              <button class="btn btn--secondary" id="btnLookup" type="button">Lookup Selected Word</button>
+            </div>
+          </div>
+          <div id="vocabResult" class="vocab"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-summarize" hidden>
+        <div class="card card--pad">
+          <div class="card__head">
+            <h2>Text Summarization</h2>
+            <div class="row">
+              <select id="summaryLength" class="select">
+                <option value="short">Short</option>
+                <option value="medium" selected>Medium</option>
+                <option value="detailed">Detailed</option>
+              </select>
+              <button class="btn btn--primary" id="btnSummarize" type="button">Summarize</button>
+            </div>
+          </div>
+
+          <div id="summaryCard" class="summary" hidden>
+            <div class="summary__text" id="summaryText"></div>
+            <div class="row summary__actions">
+              <button class="btn btn--secondary" data-summary-action="speak" type="button">Speak</button>
+              <button class="btn btn--secondary" data-summary-action="copy" type="button">Copy</button>
+              <button class="btn btn--secondary" data-summary-action="download" type="button">Download</button>
+              <button class="btn btn--secondary" data-summary-action="save" type="button">Save</button>
+              <button class="btn btn--secondary" data-summary-action="replace" type="button">Replace in Editor</button>
+            </div>
+          </div>
+
+          <div class="tiny muted" id="summaryState"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-voice" hidden>
+        <div class="card card--pad">
+          <h2>Voice Tips</h2>
+          <ul class="bullets">
+            <li>Use Chrome/Edge for the best SpeechRecognition support.</li>
+            <li>Click Play to read the editor out loud; choose a voice and adjust speed.</li>
+            <li>Click Speak to Write to dictate directly into the editor.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-history" hidden>
+        <div class="card card--pad">
+          <div class="card__head">
+            <h2>History</h2>
+            <div class="row">
+              <button class="btn btn--secondary" id="btnSaveNote" type="button">Save Note</button>
+              <button class="btn btn--secondary" id="btnSaveSummary" type="button">Save Summary</button>
+              <button class="btn btn--ghost" id="btnClearHistory" type="button">Clear History</button>
+            </div>
+          </div>
+
+          <div id="historyList" class="history"></div>
+          <p class="tiny muted">Saved items stay in this browser (localStorage).</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-relevant="additions"></div>
+
+  <div class="vpopup" id="vocabPopup" hidden>
+    <div class="vpopup__word" id="vocabPopupWord">word</div>
+    <button class="btn btn--secondary btn--sm" id="vocabPopupLookup" type="button">Lookup</button>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/ui.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/voice.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
